@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos en JavaScript</title>
+
+    <style>
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 20px;
+            transition: 0.5s;
+        }
+
+        section{
+            border: 1px solid gray;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        input{
+
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        button{
+            padding: 8px 15px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .dark{
+            background-color: black;
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Práctica: Eventos en JavaScript</h1>
+
+    <!-- VALIDACIÓN EN TIEMPO REAL -->
+
+    <section>
+
+        <h2>1. Validación en tiempo real</h2>
+
+        <p>Escribe un texto de al menos 5 caracteres:</p>
+
+        <input type="text" id="texto">
+
+        <p id="mensaje">Este texto es...</p>
+
+    </section>
+
+
+
+    <!-- LISTA DINÁMICA -->
+    
+    <section>
+
+        <h2>2. Lista dinámica</h2>
+
+        <input type="text" id="item" placeholder="Escribe un elemento">
+
+        <button id="agregar">Agregar</button>
+
+        <ul id="lista"></ul>
+
+    </section>
+
+
+  
+    <!-- CAMBIO DE TEMA -->
+  
+    <section>
+
+        <h2>3. Cambio de tema</h2>
+
+        <button id="modo">Modo oscuro</button>
+
+    </section>
+
+
+    <!-- CONTADOR REGRESIVO -->
+    
+<section>
+
+    <h2>4. Contador regresivo</h2>
+
+    <p id="tiempo">10</p>
+
+</section>
+
+    <script>
+
+        /* VALIDACIÓN EN TIEMPO REAL */
+       
+        document.getElementById("texto").addEventListener("keydown", () => {
+
+            let valor = document.getElementById("texto").value;
+
+            let mensaje = document.getElementById("mensaje");
+
+            if (valor.length < 5) {
+
+                mensaje.innerText = "Muy corto!";
+
+            } else {
+
+                mensaje.innerText = "Correcto!";
+
+            }
+
+        });
+
+
+
+        /* LISTA DINÁMICA */
+        
+        document.getElementById("agregar").addEventListener("click", () => {
+
+            let texto = document.getElementById("item").value;
+
+            let li = document.createElement("li");
+
+            li.textContent = texto;
+
+            document.getElementById("lista").appendChild(li);
+
+        });
+
+
+
+       
+        /* CAMBIO DE TEMA */
+
+        document.getElementById("modo").addEventListener("click", () => {
+
+            document.body.classList.toggle("dark");
+
+        });
+
+
+
+        /* CONTADOR REGRESIVO */
+let tiempo = 10;
+
+const contador = document.getElementById("tiempo");
+
+contador.innerHTML = tiempo;
+
+const intervalo = setInterval(function () {
+
+    tiempo--;
+
+    contador.innerHTML = tiempo;
+
+    if (tiempo <= 0) {
+
+        clearInterval(intervalo);
+
+    }
+
+}, 1000);
+
+    </script>
+     <h1>Eventos</h1>
+
+    <audio id="audio" onplay="playAudio()" onpause="enPausa()" src="MURALLAS.humbe.mp3"  controls>
+    </audio>
+
+    <input style="width: 300px;" type="label"  id="lblaudio" value=""  readonly>
+
+<script>
+
+function playAudio() {
+    document.getElementById("lblaudio").value = "Murallas";
+}
+
+function enPausa() {
+    document.getElementById("lblaudio").value = "En pausa...";
+}
+
+</script>
+ <form id="frmFechas">
+ <input type="month" id="meses">
+ <input type="week" id="semanas">
+ <input type="email" id="correo">
+ <button type="submit">Enviar</button>
+</form>
+<script>
+ const frmFechas = document.getElementById('frmFechas')
+ let correo = document.getElementById('correo')
+ let meses = document.getElementById('meses')
+ let semanas = document.getElementById('semanas')
+ 
+frmFechas.addEventListener('submit', () => {
+document.writeln('Datos enviados...<br>')
+document.writeln(correo.value + '<br>')
+document.writeln(meses.value + '<br>')
+document.writeln(semanas.value + '<br>')
+ })
+</script>
+<!-- Construir la función alternarLuz() que modifica el color de fondo de la caja -->
+
+<div id="caja" style="width: 100px; height: 100px; background: rgb(187, 255, 0);"></div>
+
+<!-- Evento en línea llamando a la función de JS -->
+
+<button onclick="alternarLuz()">Interruptor</button>
+
+<script>
+
+function alternarLuz() {
+
+    let caja = document.getElementById("caja");
+
+    if (caja.style.background == "yellow") {
+        caja.style.background = "red";
+    } else {
+        caja.style.background = "yellow";
+    }
+
+}
+
+</script>
+<!-- Completar el código para que cada vez que se pulse el botón se incremente el número -->
+
+<p>Clics: <span id="contador">0</span></p>
+
+<button id="btnContar">Incrementar</button>
+
+<script>
+
+let contador = 0;
+
+document.getElementById("btnContar").onclick = function () {
+
+    contador++;
+
+    document.getElementById("contador").textContent = contador;
+
+};
+
+</script>
+
+</body>
+</html>
